@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
 import 'gateway_status.dart';
-import 'relay_map.dart';
 
 void main() => runApp(const VpnApp());
 
@@ -28,9 +27,8 @@ class VpnApp extends StatelessWidget {
 }
 
 class Dashboard extends StatefulWidget {
-  const Dashboard({super.key, this.api, this.relayAtlas});
+  const Dashboard({super.key, this.api});
   final VpnApi? api;
-  final Future<RelayAtlas>? relayAtlas;
   @override
   State<Dashboard> createState() => _DashboardState();
 }
@@ -304,13 +302,6 @@ class _DashboardState extends State<Dashboard> {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            RelayMap(
-              atlas: widget.relayAtlas,
-              relays: _relays,
-              selected: _relay,
-              onSelected: _busy ? null : (id) => setState(() => _relay = id),
-            ),
-            const SizedBox(height: 20),
             const Text(
               'Selection is a requested destination, not live status. '
               'Restarting Mullvad restores the configured default.',

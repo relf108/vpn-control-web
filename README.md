@@ -14,14 +14,9 @@ no credential is included in the URL. Automatic checks require the API's optiona
 `mullvadAccountFile` runtime credential; this frontend never receives the account
 number. Preview dates are simulated, not live account checks.
 
-The offline relay atlas shows public city locations for approved API relays.
-Click a dot or use the relay list to select a destination, then confirm with
-**Change relay**. Zoom/pan helps separate nearby cities. Gold highlights the
-requested destination, not the live tunnel endpoint. Configured defaults and
-custom relays without known coordinates remain available in the list; the map
-does not guess their locations. The bundled Natural Earth outline and Mullvad
-city snapshot make no external tile, geolocation, or map-service requests.
-See `assets/map/README.md` for data provenance and attribution.
+Choose an approved destination from the relay dropdown, then confirm with
+**Change relay**. The dropdown shows the requested destination, not the live
+tunnel endpoint.
 
 ## NixOS
 
